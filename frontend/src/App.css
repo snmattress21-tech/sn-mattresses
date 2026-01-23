@@ -3,46 +3,26 @@
   background: #030014;
 }
 
-/* Hide default cursor on desktop for custom cursor */
-@media (min-width: 768px) {
-  * {
-    cursor: none !important;
-  }
-  
-  a, button {
-    cursor: none !important;
-  }
+/* Perspective for 3D transforms */
+.perspective-1000 {
+  perspective: 1000px;
 }
 
 /* Animation utilities */
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
 }
 
 @keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(6, 182, 212, 0.6);
-  }
+  0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.6); }
 }
 
 @keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .animate-float {
@@ -76,15 +56,6 @@
 
 .neon-pink {
   box-shadow: 0 0 10px #ec4899, 0 0 20px #ec4899, 0 0 40px #ec4899;
-}
-
-/* Text glow */
-.text-glow-cyan {
-  text-shadow: 0 0 10px #06b6d4, 0 0 20px #06b6d4;
-}
-
-.text-glow-purple {
-  text-shadow: 0 0 10px #8b5cf6, 0 0 20px #8b5cf6;
 }
 
 /* Scrollbar styling */

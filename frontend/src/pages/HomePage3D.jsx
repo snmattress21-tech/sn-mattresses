@@ -7,11 +7,9 @@ import MattressLayers3D from '../components/home/MattressLayers3D';
 import Categories3D from '../components/home/Categories3D';
 import Reviews3D from '../components/home/Reviews3D';
 import Contact3D from '../components/home/Contact3D';
-import CustomCursor from '../components/3d/CustomCursor';
 
 const HomePage3D = () => {
   useEffect(() => {
-    // Smooth scroll behavior
     document.documentElement.style.scrollBehavior = 'smooth';
     return () => {
       document.documentElement.style.scrollBehavior = 'auto';
@@ -20,7 +18,6 @@ const HomePage3D = () => {
 
   return (
     <div className="min-h-screen bg-[#030014]">
-      <CustomCursor />
       <Header3D />
       <main>
         <Hero3D />
