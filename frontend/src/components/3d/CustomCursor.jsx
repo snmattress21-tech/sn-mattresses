@@ -6,6 +6,9 @@ const CustomCursor = () => {
   const cursorY = useMotionValue(-100);
   const cursorXSpring = useSpring(cursorX, { damping: 25, stiffness: 700 });
   const cursorYSpring = useSpring(cursorY, { damping: 25, stiffness: 700 });
+  
+  const trailX = useSpring(cursorX, { damping: 50, stiffness: 400 });
+  const trailY = useSpring(cursorY, { damping: 50, stiffness: 400 });
 
   useEffect(() => {
     const moveCursor = (e) => {
@@ -31,8 +34,8 @@ const CustomCursor = () => {
       <motion.div
         className="fixed top-0 left-0 w-12 h-12 rounded-full pointer-events-none z-[9998] hidden md:block"
         style={{
-          x: useSpring(cursorX, { damping: 50, stiffness: 400 }),
-          y: useSpring(cursorY, { damping: 50, stiffness: 400 }),
+          x: trailX,
+          y: trailY,
           background: 'radial-gradient(circle, rgba(139,92,246,0.3) 0%, rgba(6,182,212,0.2) 50%, transparent 70%)',
           filter: 'blur(8px)',
           marginLeft: '-8px',
