@@ -19,10 +19,10 @@ const CategoriesSection = () => {
             Browse Collection
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-4">
-            Popular Categories
+            9 Categories of Comfort
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Explore our wide range of mattresses designed for every comfort need and budget
+            From budget-friendly to ultra-premium, find the perfect mattress for every need
           </p>
         </motion.div>
 
@@ -34,7 +34,7 @@ const CategoriesSection = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.05 }}
             >
               <Link
                 to={`/products?category=${category.slug}`}
@@ -51,6 +51,7 @@ const CategoriesSection = () => {
                     <h3 className="text-white font-bold text-lg mb-1">
                       {category.name}
                     </h3>
+                    <p className="text-gray-300 text-sm mb-2">{category.description}</p>
                     <div className="flex items-center gap-2 text-blue-300 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
                       <span>View Collection</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

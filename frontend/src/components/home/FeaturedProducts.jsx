@@ -1,11 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Star, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Star, ArrowRight, Settings2 } from "lucide-react";
 import { Button } from "../ui/button";
-import { products } from "../../data/mock";
+import { products, brandInfo } from "../../data/mock";
+import ProductConfigurator from "../features/ProductConfigurator";
 
-const ProductCard = ({ product, index }) => {
+const ProductCard = ({ product, index, onConfigure }) => {
   const discount = Math.round(
     ((product.originalPrice - product.price) / product.originalPrice) * 100
   );
@@ -26,17 +27,31 @@ const ProductCard = ({ product, index }) => {
             alt={product.name}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          {/* Discount Badge */}
-          <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-            {discount}% OFF
+          {/* Badges */}
+          <div className="absolute top-4 left-4 flex flex-col gap-2">
+            <span className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+              {discount}% OFF
+            </span>
+            {product.tag && (
+              <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                {product.tag}
+              </span>
+            )}
+            {product.isNew && (
+              <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                NEW
+              </span>
+            )}
           </div>
-          {/* Quick View Overlay */}
+          {/* Quick Customize Button */}
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-            <Link to={`/products/${product.id}`}>
-              <Button className="bg-white text-gray-900 hover:bg-gray-100">
-                Quick View
-              </Button>
-            </Link>
+            <Button
+              onClick={() => onConfigure(product)}
+              className="bg-white text-gray-900 hover:bg-gray-100 gap-2"
+            >
+              <Settings2 className="w-4 h-4" />
+              Customize
+            </Button>
           </div>
         </div>
 
@@ -64,6 +79,15 @@ const ProductCard = ({ product, index }) => {
             {product.name}
           </h3>
 
+          {/* Features Preview */}
+          <div className="flex flex-wrap gap-1 mb-3">
+            {product.features?.slice(0, 2).map((feature, i) => (
+              <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                {feature}
+              </span>
+            ))}
+          </div>
+
           {/* Price */}
           <div className="flex items-center gap-3 mb-4">
             <span className="text-2xl font-bold text-blue-600">
@@ -74,12 +98,15 @@ const ProductCard = ({ product, index }) => {
             </span>
           </div>
 
-          {/* Buy Now Button */}
-          <Link to={`/products/${product.id}`}>
-            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-              Buy Now
+          {/* CTA Buttons */}
+          <div className="flex gap-2">
+            <Button
+              onClick={() => onConfigure(product)}
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Configure & Buy
             </Button>
-          </Link>
+          </div>
         </div>
       </div>
     </motion.div>
@@ -87,6 +114,13 @@ const ProductCard = ({ product, index }) => {
 };
 
 const FeaturedProducts = () => {
+  const [configuringProduct, setConfiguringProduct] = useState(null);
+  
+  // Get featured mattresses only
+  const featuredProducts = products
+    .filter(p => p.type === "mattress" && p.isFeatured)
+    .slice(0, 6);
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,17 +135,22 @@ const FeaturedProducts = () => {
             Top Sellers
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-4">
-            Featured Products
+            Featured Mattresses
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Our most popular mattresses loved by customers across Hyderabad
+            Our most loved mattresses with customizable options - choose your size, color, thickness & warranty
           </p>
         </motion.div>
 
         {/* Products Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.slice(0, 6).map((product, index) => (
-            <ProductCard key={product.id} product={product} index={index} />
+          {featuredProducts.map((product, index) => (
+            <ProductCard 
+              key={product.id} 
+              product={product} 
+              index={index} 
+              onConfigure={setConfiguringProduct}
+            />
           ))}
         </div>
 
@@ -134,6 +173,16 @@ const FeaturedProducts = () => {
           </Link>
         </motion.div>
       </div>
+
+      {/* Product Configurator Modal */}
+      <AnimatePresence>
+        {configuringProduct && (
+          <ProductConfigurator
+            product={configuringProduct}
+            onClose={() => setConfiguringProduct(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };

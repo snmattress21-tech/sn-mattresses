@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, ArrowRight, Star } from "lucide-react";
+import { Phone, ArrowRight, Star, Sparkles } from "lucide-react";
 import { Button } from "../ui/button";
 import { brandInfo } from "../../data/mock";
 
-const HeroSection = () => {
+const HeroSection = ({ onOpenQuiz }) => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
       {/* Background Pattern */}
@@ -68,7 +68,7 @@ const HeroSection = () => {
               transition={{ delay: 0.4 }}
               className="text-xl sm:text-2xl text-blue-200 mb-4"
             >
-              Luxury Mattresses | Best Price | Wholesale & Retail
+              7 Types of Mattresses | Customize Your Comfort
             </motion.p>
 
             <motion.p
@@ -77,7 +77,7 @@ const HeroSection = () => {
               transition={{ delay: 0.5 }}
               className="text-gray-300 text-lg mb-8 max-w-lg mx-auto lg:mx-0"
             >
-              {brandInfo.tagline}. Premium quality mattresses directly from manufacturer at wholesale prices.
+              {brandInfo.tagline}. Premium quality mattresses with custom sizes, colors & up to 10-year warranty.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -96,16 +96,39 @@ const HeroSection = () => {
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <a href={`tel:${brandInfo.phone}`}>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-white/30 text-white hover:bg-white/10 px-8 py-6 text-lg font-semibold rounded-xl backdrop-blur-sm"
-                >
-                  <Phone className="mr-2 w-5 h-5" />
-                  Call Now
-                </Button>
-              </a>
+              <Button
+                size="lg"
+                onClick={onOpenQuiz}
+                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-8 py-6 text-lg font-semibold rounded-xl"
+              >
+                <Sparkles className="mr-2 w-5 h-5" />
+                Find Your Match
+              </Button>
+            </motion.div>
+
+            {/* Quick Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7 }}
+              className="flex flex-wrap gap-8 mt-10 justify-center lg:justify-start"
+            >
+              <div className="text-center">
+                <p className="text-3xl font-bold text-white">7+</p>
+                <p className="text-blue-200 text-sm">Mattress Types</p>
+              </div>
+              <div className="text-center">
+                <p className="text-3xl font-bold text-white">6</p>
+                <p className="text-blue-200 text-sm">Color Options</p>
+              </div>
+              <div className="text-center">
+                <p className="text-3xl font-bold text-white">5</p>
+                <p className="text-blue-200 text-sm">Thickness Options</p>
+              </div>
+              <div className="text-center">
+                <p className="text-3xl font-bold text-white">10yr</p>
+                <p className="text-blue-200 text-sm">Max Warranty</p>
+              </div>
             </motion.div>
           </motion.div>
 
@@ -128,7 +151,7 @@ const HeroSection = () => {
                 />
               </motion.div>
               
-              {/* Floating Badge */}
+              {/* Floating Badge - Custom Size */}
               <motion.div
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -142,20 +165,31 @@ const HeroSection = () => {
                     </svg>
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">Own Manufacturer</p>
-                    <p className="text-sm text-gray-500">Factory Direct Prices</p>
+                    <p className="font-semibold text-gray-900">Custom Sizes</p>
+                    <p className="text-sm text-gray-500">Made to Order</p>
                   </div>
                 </div>
               </motion.div>
 
-              {/* Another Floating Badge */}
+              {/* Discount Badge */}
               <motion.div
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1 }}
-                className="absolute -top-4 -right-4 bg-blue-600 text-white rounded-2xl px-4 py-2 shadow-xl"
+                className="absolute -top-4 -right-4 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-2xl px-4 py-2 shadow-xl"
               >
                 <p className="text-sm font-semibold">Upto 40% OFF</p>
+              </motion.div>
+
+              {/* 100 Night Trial Badge */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 1.2 }}
+                className="absolute top-1/2 -right-4 bg-blue-600 text-white rounded-xl px-3 py-2 shadow-lg"
+              >
+                <p className="text-xs font-bold">100 Night</p>
+                <p className="text-xs">Free Trial</p>
               </motion.div>
             </div>
           </motion.div>
